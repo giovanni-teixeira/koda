@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koda — Seu futuro começa com uma linha</title>
+  <meta name="description" content="Aprenda programação com lições, desafios, Playground offline e conquistas no celular. Baixe o APK oficial do Koda para Android." />
+  <meta name="theme-color" content="#07865e" />
+  <link rel="icon" type="image/png" href="assets\ico-koda.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Nunito:wght@700;800;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fcfcf8;
+      --bg-sage: #f0f3ec;
+      --bg-card-sage: #e9f0e5;
+      --bg-card-lilac: #f0ecfa;
+      --bg-card-mint: #e6f3ea;
+      --bg-stage: #e2efe4;
+      --bg-mint-soft: #e9f8ef;
+      --bg-badge-soft: #e7f2e9;
+      --green-primary: #07865e;
+      --green-dark: #066448;
+      --green-deep: #123a2e;
+      --green-ink: #163d32;
+      --text-muted: #61746b;
+      --text-slate: #1e293b;
+      --text-slate-muted: #667386;
+      --purple-accent: #7160cf;
+      --amber-ink: #a96521;
+      --amber-soft: #fff4e4;
+      --divider-light: #dee7dd;
+      --divider-faq: #d7e2d6;
+      --divider-dark: #416052;
+      --mint-highlight: #a7e5bd;
+      --mint-text: #d4f8e7;
+      --mint-eyebrow: #9bdeb9;
+      --dark-body: #bed1c5;
+      --font-display: 'Nunito', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --container-max: 1216px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--green-ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--green-ink);
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+    }
+
+    header,
+    section,
+    footer {
+      overflow-x: clip;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container-max) + 64px);
+      margin: 0 auto;
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+
+    /* ========================
+       1. NAVEGAÇÃO
+    ======================== */
+    .site-header {
+      background-color: var(--bg-cream);
+    }
+
+    .nav-inner {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--divider-light);
+      gap: 24px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-brand img {
+      width: 104px;
+      height: 38.198px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      margin-left: 64px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--green-ink);
+    }
+
+    .nav-links a {
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-primary);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 1.08;
+      border-radius: 999px;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-pill:active {
+      transform: translateY(0);
+    }
+
+    .btn-nav {
+      width: 208px;
+      height: 50px;
+      background-color: var(--green-primary);
+      color: #ffffff;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-nav:hover {
+      background-color: var(--green-dark);
+    }
+
+    /* ========================
+       2. HERO
+    ======================== */
+    .hero-section {
+      background-color: var(--bg-cream);
+      padding-top: 44px;
+      padding-bottom: 12px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 620px) 542px;
+      justify-content: space-between;
+      align-items: start;
+      gap: 32px;
+      position: relative;
+    }
+
+    .hero-copy {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 16px;
+      min-width: 268px;
+      border-radius: 16px;
+      background-color: var(--bg-badge-soft);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.08;
+      letter-spacing: 1.2px;
+      color: var(--green-primary);
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin-top: 31px;
+      margin-left: -4px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 82px;
+      line-height: 1.08;
+      letter-spacing: -3.8px;
+      color: var(--green-ink);
+    }
+
+    .hero-title .accent {
+      color: var(--green-primary);
+      display: block;
+    }
+
+    .hero-subtitle {
+      margin-top: 34px;
+      max-width: 585px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 21px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero {
+      width: 224px;
+      height: 58px;
+      background-color: var(--green-primary);
+      color: #ffffff;
+      font-size: 17px;
+      box-shadow: 0 10px 24px rgba(7, 134, 94, 0.18);
+    }
+
+    .btn-hero:hover {
+      background-color: var(--green-dark);
+    }
+
+    .link-secondary {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 17px;
+      line-height: 1.08;
+      color: var(--green-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .link-secondary:hover {
+      opacity: 0.85;
+      transform: translateY(1px);
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .hero-tagline {
+      margin-top: 143px;
+      margin-bottom: 51px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.08;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Palco esmeralda & phone mockup */
+    .hero-stage {
+      position: relative;
+      width: 542px;
+      height: 797px;
+      flex-shrink: 0;
+    }
+
+    .stage-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 542px;
+      height: 728px;
+      background-color: var(--bg-stage);
+      border-radius: 40px;
+    }
+
+    .stage-orbit {
+      position: absolute;
+      top: 131px;
+      left: 32px;
+      width: 450px;
+      height: 450px;
+      pointer-events: none;
+    }
+
+    .stage-orbit img {
+      width: 450px;
+      height: 450px;
+    }
+
+    /* Mascot */
+    .hero-mascot {
+      position: absolute;
+      top: 285px;
+      left: -54px;
+      width: 282px;
+      height: 266.757px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Floating win pill */
+    .floating-win {
+      position: absolute;
+      top: 607px;
+      left: -22px;
+      width: 238px;
+      height: 72px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 2px rgba(0, 0, 0, 0.15);
+      padding: 14px 18px;
+      z-index: 4;
+    }
+
+    .floating-win-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1.08;
+      color: var(--green-primary);
+    }
+
+    .floating-win-sub {
+      margin-top: 9px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Phone device frame */
+    .phone-frame {
+      position: absolute;
+      top: 43px;
+      left: 194px;
+      width: 300px;
+      height: 754px;
+      background-color: var(--green-ink);
+      border-radius: 35px;
+      box-shadow: 0 24px 48px rgba(18, 61, 47, 0.16);
+      padding: 7px;
+      z-index: 2;
+    }
+
+    .phone-screen {
+      width: 286px;
+      height: 734.667px;
+      background-color: var(--bg-cream);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .app-header {
+      position: relative;
+      height: 145.933px;
+      padding: 14.667px;
+      display: flex;
+      flex-direction: column;
+      gap: 13.2px;
+      flex-shrink: 0;
+    }
+
+    .app-header-cover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 286px;
+      height: 130.533px;
+      background-color: var(--green-primary);
+      border-bottom-left-radius: 23.467px;
+      border-bottom-right-radius: 23.467px;
+      z-index: 0;
+    }
+
+    .app-top-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.667px;
+      padding: 5.133px 7.333px;
+      border-radius: 73.333px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 8.8px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .stat-pill--xp {
+      background-color: #ffffff;
+      color: var(--green-primary);
+    }
+
+    .stat-pill--xp img {
+      width: 13.2px;
+      height: 13.2px;
+    }
+
+    .stat-pill--streak {
+      background-color: var(--amber-soft);
+      color: var(--amber-ink);
+    }
+
+    .stat-pill--streak img {
+      width: 12.467px;
+      height: 12.467px;
+    }
+
+    .app-wordmark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 21.267px;
+      line-height: 1;
+      letter-spacing: -0.7333px;
+      color: #ffffff;
+    }
+
+    .app-welcome {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.467px;
+      color: #ffffff;
+    }
+
+    .app-welcome-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 18.333px;
+      line-height: 1.2;
+      letter-spacing: -0.3667px;
+    }
+
+    .app-welcome-sub {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 9.533px;
+      line-height: 1.3;
+    }
+
+    .app-body {
+      padding: 0 14.667px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .trail-header {
+      display: flex;
+      flex-direction: column;
+      gap: 5.867px;
+    }
+
+    .trail-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 15.4px;
+      color: var(--text-slate);
+      line-height: 1.3;
+    }
+
+    .lang-select {
+      background-color: var(--bg-mint-soft);
+      border-radius: 5.867px;
+      height: 30.067px;
+      padding: 2.933px 5.867px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3.667px;
+    }
+
+    .lang-select span {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      color: var(--green-dark);
+    }
+
+    .lang-select img {
+      width: 8.8px;
+      height: 8.8px;
+      flex-shrink: 0;
+    }
+
+    .chapter-label {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 8.067px;
+      color: var(--green-primary);
+      line-height: 1.4;
+    }
+
+    /* Timeline trail inside phone */
+    .missions-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4.4px;
+    }
+
+    .trail-line-bg {
+      position: absolute;
+      left: 16.87px;
+      top: 24.93px;
+      width: 2.2px;
+      height: 319.733px;
+      background-color: #e1e7e5;
+      border-radius: 73.333px;
+      z-index: 0;
+    }
+
+    .trail-line-done {
+      position: absolute;
+      left: 16.87px;
+      top: 24.93px;
+      width: 2.2px;
+      height: 56.467px;
+      background-color: #bcebd2;
+      border-radius: 73.333px;
+      z-index: 0;
+    }
+
+    .step-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8.8px;
+      padding: 7.333px 0;
+    }
+
+    .step-badge {
+      width: 35.2px;
+      height: 36.667px;
+      border-radius: 11.733px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-badge--done {
+      background-color: var(--bg-mint-soft);
+      border: 0.733px solid #bcebd2;
+      border-bottom-width: 2.2px;
+    }
+
+    .step-badge--locked {
+      background-color: #f3f5f3;
+      border: 0.733px solid #e1e7e5;
+      border-bottom-width: 2.2px;
+    }
+
+    .step-badge--final {
+      background-color: #f0eeff;
+      border: 0.733px solid #ded8f5;
+      border-bottom-width: 2.2px;
+    }
+
+    .step-badge img {
+      width: 16.867px;
+      height: 16.867px;
+    }
+
+    .step-label {
+      flex: 1;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11.733px;
+      color: var(--text-slate);
+    }
+
+    .step-label--muted {
+      color: var(--text-slate-muted);
+    }
+
+    .step-lock {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    .current-mission-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 8.8px;
+    }
+
+    .current-step-col {
+      padding-top: 13.2px;
+      width: 35.2px;
+      flex-shrink: 0;
+    }
+
+    .current-step-icon {
+      width: 35.2px;
+      height: 38.133px;
+      background-color: var(--green-primary);
+      border-bottom: 2.933px solid var(--green-dark);
+      border-radius: 11.733px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13.933px;
+      color: #ffffff;
+    }
+
+    .mission-card {
+      flex: 1;
+      background-color: var(--bg-mint-soft);
+      border: 0.733px solid #bcebd2;
+      border-bottom-width: 2.2px;
+      border-radius: 16.133px;
+      padding: 10.267px;
+      display: flex;
+      flex-direction: column;
+      gap: 7.333px;
+    }
+
+    .mission-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mission-tag {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 7.333px;
+      letter-spacing: 0.5133px;
+      color: var(--green-primary);
+    }
+
+    .mission-xp {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.2px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 8.067px;
+      color: var(--amber-ink);
+    }
+
+    .mission-xp img {
+      width: 8.8px;
+      height: 8.8px;
+    }
+
+    .mission-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 15.4px;
+      letter-spacing: -0.2933px;
+      color: var(--text-slate);
+      line-height: 1.25;
+    }
+
+    .mission-desc {
+      margin-top: 2.2px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 8.8px;
+      line-height: 1.4;
+      color: var(--text-slate-muted);
+    }
+
+    .mission-code {
+      background-color: #172c28;
+      border-radius: 8.8px;
+      padding: 8.067px;
+      font-family: var(--font-mono);
+      font-size: 8.067px;
+      line-height: 1.65;
+      color: var(--mint-text);
+      white-space: pre;
+    }
+
+    .mission-code .kw {
+      color: #c4b5fd;
+    }
+
+    .mission-code .fn {
+      color: #bce8a2;
+    }
+
+    .mission-btn {
+      background-color: var(--green-primary);
+      border-bottom: 2.2px solid var(--green-dark);
+      border-radius: 11.733px;
+      height: 33.733px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5.867px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 10.267px;
+      color: #ffffff;
+    }
+
+    .mission-btn img {
+      width: 11.733px;
+      height: 11.733px;
+    }
+
+    .mission-foot {
+      text-align: center;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 7.333px;
+      color: var(--green-dark);
+    }
+
+    .unit-reward {
+      background-color: #f0eeff;
+      border-radius: 11.733px;
+      padding: 8.8px;
+      display: flex;
+      align-items: center;
+      gap: 7.333px;
+    }
+
+    .unit-reward-icon {
+      width: 29.333px;
+      height: 30.8px;
+      background-color: #ffffff;
+      border-radius: 8.8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .unit-reward-icon img {
+      width: 18.333px;
+      height: 18.333px;
+    }
+
+    .unit-reward-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 9.533px;
+      color: var(--purple-accent);
+      line-height: 1.3;
+    }
+
+    .unit-reward-desc {
+      margin-top: 1.467px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 8.067px;
+      line-height: 1.4;
+      color: var(--text-slate-muted);
+    }
+
+    .app-tabbar {
+      background-color: #ffffff;
+      border-top: 0.733px solid #e1e7e5;
+      padding: 7.333px 11.733px 5.867px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10.267px;
+      flex-shrink: 0;
+    }
+
+    .app-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.467px;
+      width: 100%;
+    }
+
+    .app-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2px;
+    }
+
+    .app-tab-icon-wrap {
+      width: 42.533px;
+      height: 22px;
+      border-radius: 73.333px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-tab--active .app-tab-icon-wrap {
+      background-color: var(--bg-mint-soft);
+    }
+
+    .app-tab-icon-wrap img {
+      width: 16.133px;
+      height: 16.133px;
+    }
+
+    .app-tab-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 8.067px;
+      color: var(--text-slate-muted);
+      line-height: 1.2;
+    }
+
+    .app-tab--active .app-tab-label {
+      font-weight: 900;
+      color: var(--green-dark);
+    }
+
+    .home-indicator {
+      width: 85.067px;
+      height: 2.933px;
+      background-color: var(--text-slate);
+      border-radius: 73.333px;
+    }
+
+    /* ========================
+       3. LINGUAGENS E FUNDAMENTOS
+    ======================== */
+    .languages-strip {
+      background-color: var(--bg-sage);
+      min-height: 104px;
+      display: flex;
+      align-items: center;
+    }
+
+    .languages-inner {
+      display: grid;
+      grid-template-columns: 316px repeat(4, auto);
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+
+    .languages-eyebrow {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.08;
+      letter-spacing: 1.4px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .language-item {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 25px;
+      line-height: 1.08;
+      color: var(--green-ink);
+    }
+
+    /* ========================
+       4. APRENDA NO SEU RITMO
+    ======================== */
+    .features-section {
+      background-color: var(--bg-cream);
+      padding-top: 84px;
+      padding-bottom: 84px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.12;
+      letter-spacing: 1.4px;
+      color: var(--green-primary);
+      text-transform: uppercase;
+    }
+
+    .features-heading {
+      margin-top: 24px;
+      margin-left: -4px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      color: var(--green-ink);
+      max-width: 1000px;
+    }
+
+    .features-sub {
+      margin-top: 21px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 1000px;
+    }
+
+    .bento-grid {
+      margin-top: 47px;
+      display: grid;
+      grid-template-columns: 592fr 600fr;
+      grid-template-rows: 244px 244px;
+      gap: 24px;
+    }
+
+    .bento-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .bento-card--learn {
+      grid-row: 1 / span 2;
+      height: 512px;
+      background-color: var(--bg-card-sage);
+      padding: 30px 32px 0;
+    }
+
+    .bento-card--practice {
+      background-color: var(--bg-card-lilac);
+      padding: 28px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .bento-card--evolve {
+      background-color: var(--bg-card-mint);
+      padding: 28px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .bento-step {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.12;
+      letter-spacing: 1.1px;
+      color: var(--green-primary);
+    }
+
+    .bento-step--purple {
+      color: var(--purple-accent);
+    }
+
+    .bento-title-lg {
+      margin-top: 21px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 35px;
+      line-height: 1.12;
+      color: var(--green-ink);
+    }
+
+    .bento-title-md {
+      margin-top: 19px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 31px;
+      line-height: 1.12;
+      color: var(--green-ink);
+    }
+
+    .bento-desc-lg {
+      margin-top: 14px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .bento-desc-md {
+      margin-top: 20px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Cropped preview inside Card 01 */
+    .learn-preview-card {
+      position: absolute;
+      left: 105px;
+      top: 241px;
+      width: 382px;
+      height: 360px;
+      background-color: var(--bg-cream);
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 7px 19.59px 19.59px;
+    }
+
+    .learn-preview-header {
+      padding-top: 14.836px;
+      display: flex;
+      flex-direction: column;
+      gap: 7.836px;
+    }
+
+    .learn-preview-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 20.569px;
+      color: var(--text-slate);
+    }
+
+    .learn-preview-select {
+      height: 40.159px;
+      background-color: var(--bg-mint-soft);
+      border-radius: 7.836px;
+      padding: 3.918px 7.836px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .learn-preview-select span {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 14.692px;
+      color: var(--green-dark);
+    }
+
+    .learn-preview-select img {
+      width: 11.754px;
+      height: 11.754px;
+    }
+
+    .learn-preview-chapter {
+      font-family: var(--font-mono);
+      font-size: 10.774px;
+      color: var(--green-primary);
+    }
+
+    .learn-preview-trail {
+      position: relative;
+      margin-top: 13.713px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .learn-preview-trail .line-bg {
+      position: absolute;
+      left: 22.53px;
+      top: 33.3px;
+      width: 2.938px;
+      height: 220px;
+      background-color: #e1e7e5;
+      border-radius: 97.949px;
+    }
+
+    .learn-preview-trail .line-done {
+      position: absolute;
+      left: 22.53px;
+      top: 33.3px;
+      width: 2.938px;
+      height: 75.421px;
+      background-color: #bcebd2;
+      border-radius: 97.949px;
+    }
+
+    .learn-step-done {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 11.754px;
+      padding: 9.795px 0;
+    }
+
+    .learn-step-box {
+      width: 47.015px;
+      height: 48.974px;
+      background-color: var(--bg-mint-soft);
+      border: 0.979px solid #bcebd2;
+      border-bottom-width: 2.938px;
+      border-radius: 15.672px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .learn-step-box img {
+      width: 22.528px;
+      height: 22.528px;
+    }
+
+    .learn-step-text {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 15.672px;
+      color: var(--text-slate);
+    }
+
+    .learn-current-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 11.754px;
+    }
+
+    .learn-current-icon-col {
+      padding-top: 17.631px;
+    }
+
+    .learn-current-icon {
+      width: 47.015px;
+      height: 50.933px;
+      background-color: var(--green-primary);
+      border-bottom: 3.918px solid var(--green-dark);
+      border-radius: 15.672px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 18.61px;
+      color: #ffffff;
+    }
+
+    .learn-current-card {
+      flex: 1;
+      background-color: var(--bg-mint-soft);
+      border: 0.979px solid #bcebd2;
+      border-bottom-width: 2.938px;
+      border-radius: 21.549px;
+      padding: 13.713px;
+      display: flex;
+      flex-direction: column;
+      gap: 9.795px;
+    }
+
+    .learn-current-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .learn-current-tag {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 9.795px;
+      letter-spacing: 0.6856px;
+      color: var(--green-primary);
+    }
+
+    .learn-current-xp {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.938px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 10.774px;
+      color: var(--amber-ink);
+    }
+
+    .learn-current-xp img {
+      width: 11.754px;
+      height: 11.754px;
+    }
+
+    .learn-current-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 20.569px;
+      letter-spacing: -0.3918px;
+      color: var(--text-slate);
+    }
+
+    /* Card 02 mini widget */
+    .practice-widget {
+      width: 210px;
+      height: 174px;
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 17px 16px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .practice-widget-tag {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 10px;
+      line-height: 1.12;
+      color: var(--purple-accent);
+    }
+
+    .practice-widget-code {
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--green-ink);
+    }
+
+    .practice-widget-answer {
+      margin-top: auto;
+      height: 42px;
+      background-color: var(--bg-card-mint);
+      border-radius: 10px;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1.12;
+      color: var(--green-primary);
+      white-space: pre;
+    }
+
+    /* Card 03 mini widget */
+    .evolve-widget {
+      width: 165px;
+      height: 158px;
+      background-color: var(--bg-cream);
+      border-radius: 24px;
+      flex-shrink: 0;
+      margin-right: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .evolve-braces {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 47px;
+      line-height: 1.12;
+      color: var(--green-primary);
+    }
+
+    .evolve-badge-label {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 10px;
+      line-height: 1.12;
+      color: var(--green-primary);
+    }
+
+    /* ========================
+       5. PLAYGROUND
+    ======================== */
+    .playground-section {
+      background-color: var(--green-deep);
+      padding-top: 88px;
+      padding-bottom: 88px;
+    }
+
+    .playground-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 560px) 588px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .playground-eyebrow {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.12;
+      letter-spacing: 1.5px;
+      color: var(--mint-eyebrow);
+      text-transform: uppercase;
+    }
+
+    .playground-title {
+      margin-top: 35px;
+      margin-left: -4px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 56px;
+      line-height: 1.12;
+      letter-spacing: -2px;
+      color: var(--bg-cream);
+    }
+
+    .playground-desc {
+      margin-top: 33px;
+      max-width: 540px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--dark-body);
+    }
+
+    .playground-cta {
+      margin-top: 48px;
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 17px;
+      line-height: 1.12;
+      color: var(--mint-highlight);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .playground-cta:hover {
+      opacity: 0.9;
+      transform: translateX(2px);
+    }
+
+    .editor-card {
+      width: 588px;
+      min-height: 444px;
+      background-color: #1a302a;
+      border: 1px solid var(--divider-dark);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-bar {
+      height: 58px;
+      background-color: #244638;
+      padding: 0 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+    }
+
+    .editor-filename {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--bg-cream);
+    }
+
+    .editor-lang {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #b8d4c3;
+      padding-right: 40px;
+    }
+
+    .editor-body {
+      padding: 27px 23px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .editor-code-wrap {
+      display: flex;
+      gap: 13px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 32px;
+    }
+
+    .editor-lines {
+      width: 25px;
+      color: #88a69a;
+      user-select: none;
+    }
+
+    .editor-code {
+      color: var(--mint-text);
+      overflow-x: auto;
+    }
+
+    .editor-comment {
+      color: #88a69a;
+    }
+
+    .editor-run-row {
+      margin-top: 17px;
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 4px;
+    }
+
+    .btn-run {
+      width: 170px;
+      height: 42px;
+      background-color: var(--mint-highlight);
+      color: var(--green-deep);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1.12;
+      border-radius: 21px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-run:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .editor-divider {
+      margin-top: 19px;
+      height: 1px;
+      background-color: var(--divider-dark);
+    }
+
+    .editor-output {
+      margin-top: 19px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--mint-highlight);
+      transition: opacity 0.2s ease;
+    }
+
+    /* ========================
+       6. SEU KODA, SUA JORNADA
+    ======================== */
+    .avatars-section {
+      background-color: var(--bg-cream);
+      padding-top: 64px;
+      padding-bottom: 78px;
+    }
+
+    .avatars-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 620px) 378px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 48px;
+      padding-right: 42px;
+    }
+
+    .avatars-title {
+      margin-top: 33px;
+      margin-left: -4px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 54px;
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      color: var(--green-ink);
+    }
+
+    .avatars-desc {
+      margin-top: 20px;
+      max-width: 600px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .avatars-footnote {
+      margin-top: 34px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 15px;
+      line-height: 1.12;
+      color: var(--green-primary);
+    }
+
+    .avatars-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 176px);
+      gap: 26px;
+    }
+
+    .avatar-tile {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      background-color: var(--bg-mint-soft);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .avatar-tile:hover {
+      transform: translateY(-4px);
+    }
+
+    .avatar-halo {
+      position: absolute;
+      left: 11.73px;
+      top: 17.6px;
+      width: 152.533px;
+      height: 152.533px;
+    }
+
+    .avatar-char {
+      position: absolute;
+      left: 15.83%;
+      top: 13.33%;
+      width: 121.207px;
+      height: 139.33px;
+    }
+
+    .avatar-glasses {
+      position: absolute;
+      left: 43.82%;
+      top: 26.59%;
+      width: 71.2143px;
+      height: 18.0539px;
+    }
+
+    /* ========================
+       7. PERGUNTAS FREQUENTES
+    ======================== */
+    .faq-section {
+      background-color: var(--bg-sage);
+      padding-top: 76px;
+      padding-bottom: 63px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 490px) 670px;
+      justify-content: space-between;
+      align-items: start;
+      gap: 48px;
+    }
+
+    .faq-eyebrow {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.12;
+      letter-spacing: 1.3px;
+      color: var(--green-primary);
+    }
+
+    .faq-heading {
+      margin-top: 31px;
+      margin-left: -4px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      color: var(--green-ink);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--divider-faq);
+      padding-bottom: 22px;
+      margin-bottom: 25px;
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-question {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 21px;
+      line-height: 1.12;
+      color: var(--green-ink);
+    }
+
+    .faq-answer {
+      margin-top: 15px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* ========================
+       8. CTA FINAL - INSTALAR O KODA
+    ======================== */
+    .cta-section {
+      background-color: var(--green-primary);
+      padding-top: 33px;
+      padding-bottom: 83px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 820px) 310px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .cta-content {
+      padding-top: 26px;
+    }
+
+    .cta-eyebrow {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1.12;
+      letter-spacing: 1.6px;
+      color: var(--mint-text);
+      text-transform: uppercase;
+    }
+
+    .cta-title {
+      margin-top: 31px;
+      margin-left: -4px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 60px;
+      line-height: 1.12;
+      letter-spacing: -2px;
+      color: #ffffff;
+    }
+
+    .cta-sub {
+      margin-top: 22px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--mint-text);
+    }
+
+    .cta-actions {
+      margin-top: 42px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta-white {
+      width: 228px;
+      height: 60px;
+      background-color: var(--bg-cream);
+      color: var(--green-dark);
+      font-size: 17px;
+      border-radius: 30px;
+    }
+
+    .btn-cta-white:hover {
+      background-color: #ffffff;
+    }
+
+    .cta-note {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--mint-text);
+    }
+
+    .cta-mascot {
+      width: 310px;
+      height: 293.243px;
+      flex-shrink: 0;
+    }
+
+    .cta-mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ========================
+       9. RODAPÉ
+    ======================== */
+    .site-footer {
+      background-color: var(--green-deep);
+      padding-top: 39px;
+      padding-bottom: 21px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .footer-logo {
+      width: 99.78px;
+      height: 34.862px;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--dark-body);
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--dark-body);
+    }
+
+    .footer-divider {
+      margin-top: 22px;
+      height: 1px;
+      background-color: var(--divider-dark);
+    }
+
+    .footer-bottom {
+      margin-top: 18px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--dark-body);
+    }
+
+    /* ========================
+       MODAL DE INSTALAÇÃO APK
+    ======================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(18, 58, 46, 0.64);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--divider-light);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 24px 56px rgba(18, 61, 47, 0.25);
+      position: relative;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--bg-sage);
+      color: var(--green-ink);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background-color: var(--divider-light);
+    }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background-color: var(--bg-badge-soft);
+      color: var(--green-primary);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .modal-title {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.6px;
+      color: var(--green-ink);
+    }
+
+    .modal-desc {
+      margin-top: 10px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .modal-steps {
+      margin-top: 18px;
+      background-color: var(--bg-sage);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--green-ink);
+    }
+
+    .modal-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--green-primary);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .modal-download-btn {
+      margin-top: 20px;
+      width: 100%;
+      height: 54px;
+      background-color: var(--green-primary);
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .modal-download-btn:hover {
+      background-color: var(--green-dark);
+    }
+
+    .modal-status {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .modal-status strong {
+      color: var(--green-dark);
+    }
+
+    /* ========================
+       RESPONSIVIDADE
+    ======================== */
+    @media (max-width: 1260px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) 542px;
+      }
+
+      .hero-title {
+        font-size: clamp(52px, 5.8vw, 82px);
+        letter-spacing: -2.6px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .learn-preview-card {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .playground-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+      }
+
+      .editor-card {
+        width: 100%;
+      }
+
+      .faq-grid {
+        grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links {
+        margin-left: 0;
+        gap: 28px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+      }
+
+      .hero-copy {
+        width: 100%;
+        max-width: 660px;
+      }
+
+      .hero-tagline {
+        margin-top: 40px;
+        margin-bottom: 16px;
+      }
+
+      .languages-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 16px;
+      }
+
+      .languages-eyebrow {
+        grid-column: 1 / -1;
+      }
+
+      .bento-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+      }
+
+      .bento-card--learn {
+        grid-row: auto;
+        height: 512px;
+      }
+
+      .playground-grid,
+      .avatars-grid,
+      .faq-grid,
+      .cta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .avatars-grid {
+        padding-right: 0;
+      }
+
+      .avatars-showcase {
+        justify-content: start;
+      }
+
+      .cta-mascot {
+        justify-self: center;
+      }
+    }
+
+    @media (max-width: 680px) {
+      header,
+    section,
+    footer {
+      overflow-x: clip;
+    }
+
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .btn-nav {
+        width: auto;
+        padding: 0 16px;
+        height: 42px;
+        font-size: 14px;
+      }
+
+      .hero-title {
+        font-size: 46px;
+        letter-spacing: -1.8px;
+        margin-left: 0;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+      }
+
+      .hero-stage {
+        width: 100%;
+        max-width: 350px;
+        height: 620px;
+      }
+
+      .stage-bg {
+        width: 100%;
+        height: 575px;
+        border-radius: 28px;
+      }
+
+      .stage-orbit {
+        width: 260px;
+        height: 260px;
+        left: 20px;
+        top: 110px;
+      }
+
+      .stage-orbit img {
+        width: 260px;
+        height: 260px;
+      }
+
+      .phone-frame {
+        left: 108px;
+        transform: scale(0.74);
+        transform-origin: top left;
+        top: 22px;
+      }
+
+      .hero-mascot {
+        width: 140px;
+        height: 132px;
+        left: 0;
+        top: 235px;
+      }
+
+      .floating-win {
+        left: 6px;
+        top: 478px;
+        transform: scale(0.82);
+        transform-origin: left top;
+      }
+
+      .features-heading,
+      .playground-title,
+      .avatars-title,
+      .faq-heading,
+      .cta-title {
+        font-size: 38px;
+        letter-spacing: -1.2px;
+        margin-left: 0;
+      }
+
+      .bento-card--practice,
+      .bento-card--evolve {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .practice-widget,
+      .evolve-widget {
+        width: 100%;
+        margin-right: 0;
+      }
+
+      .learn-preview-card {
+        width: calc(100% - 32px);
+      }
+
+      .avatars-showcase {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+      }
+
+      .avatar-tile {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+      }
+
+      .avatar-halo {
+        width: 86.67%;
+        height: 86.67%;
+        left: 6.66%;
+        top: 10%;
+      }
+
+      .avatar-char {
+        width: 68.87%;
+        height: 79.16%;
+      }
+
+      .avatar-glasses {
+        width: 40.46%;
+        height: 10.26%;
+      }
+
+      .footer-top,
+      .footer-brand-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navegação -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-inner" aria-label="Navegação principal">
+        <a href="#" class="nav-brand" aria-label="Koda início">
+          <img src="assets/logo-koda.svg" alt="Koda" width="104" height="38.198" />
+        </a>
+
+        <div class="nav-links">
+          <a href="#o-app">O app</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#perguntas">Perguntas</a>
+        </div>
+
+        <button type="button" class="btn-pill btn-nav" data-open-install>
+          Instalar o Koda  →
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero • Seu próximo passo -->
+    <section id="o-app" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-pill">UM NOVO JEITO DE APRENDER</span>
+
+            <h1 class="hero-title">
+              Seu futuro<br />
+              começa com
+              <span class="accent">uma linha.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Aprenda programação com lições, desafios e conquistas. Do primeiro “olá” ao seu próximo passo.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn-pill btn-hero" data-open-install>
+                Instalar o app  →
+              </button>
+              <a href="#como-funciona" class="link-secondary">
+                Conheça o Koda  ↓
+              </a>
+            </div>
+
+            <p class="hero-note">No seu celular. No seu ritmo.</p>
+
+            <p class="hero-tagline">APRENDA. PRATIQUE. EVOLUA.</p>
+          </div>
+
+          <!-- Palco esmeralda + prévia real do app -->
+          <div class="hero-stage" aria-label="Prévia do aplicativo Koda">
+            <div class="stage-bg"></div>
+
+            <div class="stage-orbit" aria-hidden="true">
+              <img src="assets/orbita-jornada.svg" alt="" width="450" height="450" />
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <!-- Capa Koda -->
+                <div class="app-header">
+                  <div class="app-header-cover"></div>
+                  <div class="app-top-row">
+                    <div class="stat-pill stat-pill--xp">
+                      <img src="assets/icon-target.svg" alt="" width="13.2" height="13.2" />
+                      <span>100 XP</span>
+                    </div>
+                    <span class="app-wordmark">koda</span>
+                    <div class="stat-pill stat-pill--streak">
+                      <img src="assets/icon-flame.svg" alt="" width="12.4667" height="12.4667" />
+                      <span>5 dias</span>
+                    </div>
+                  </div>
+                  <div class="app-welcome">
+                    <div class="app-welcome-title">Bora evoluir, Koder?</div>
+                    <div class="app-welcome-sub">Uma linha de código. Um passo a mais.</div>
+                  </div>
+                </div>
+
+                <!-- Jornada de desenvolvimento -->
+                <div class="app-body">
+                  <div class="trail-header">
+                    <div class="trail-title">Sua jornada dev</div>
+                    <div class="lang-select">
+                      <span>Lógica de Programação</span>
+                      <img src="assets/icon-chevron-down.svg" alt="" width="8.8" height="8.8" />
+                    </div>
+                    <div class="chapter-label">01 / Fundamentos</div>
+                  </div>
+
+                  <div class="missions-list">
+                    <div class="trail-line-bg"></div>
+                    <div class="trail-line-done"></div>
+
+                    <div class="step-row">
+                      <div class="step-badge step-badge--done">
+                        <img src="assets/icon-check.svg" alt="" width="16.8667" height="16.8667" />
+                      </div>
+                      <span class="step-label">Primeiros passos</span>
+                    </div>
+
+                    <div class="current-mission-row">
+                      <div class="current-step-col">
+                        <div class="current-step-icon">{ }</div>
+                      </div>
+                      <div class="mission-card">
+                        <div class="mission-meta">
+                          <span class="mission-tag">VOCÊ ESTÁ AQUI</span>
+                          <span class="mission-xp">
+                            <img src="assets/icon-zap.svg" alt="" width="8.8" height="8.8" />
+                            <span>+30 XP</span>
+                          </span>
+                        </div>
+                        <div>
+                          <div class="mission-title">Decisões com if</div>
+                          <div class="mission-desc">Ensine seu programa a escolher um caminho.</div>
+                        </div>
+                        <div class="mission-code"><span class="kw">if</span> vontade_de_aprender:
+  <span class="fn">evoluir()</span></div>
+                        <div class="mission-btn">
+                          <img src="assets/icon-play.svg" alt="" width="11.7333" height="11.7333" />
+                          <span>Continuar missão</span>
+                        </div>
+                        <div class="mission-foot">Lição 2 de 3 · faltam 4 min</div>
+                      </div>
+                    </div>
+
+                    <div class="step-row">
+                      <div class="step-badge step-badge--locked">
+                        <img src="assets/icon-repeat.svg" alt="" width="16.8667" height="16.8667" />
+                      </div>
+                      <span class="step-label step-label--muted">Laços de repetição</span>
+                      <img class="step-lock" src="assets/icon-lock.svg" alt="" width="11" height="11" />
+                    </div>
+
+                    <div class="step-row">
+                      <div class="step-badge step-badge--final">
+                        <img src="assets/icon-flag.svg" alt="" width="16.8667" height="16.8667" />
+                      </div>
+                      <span class="step-label step-label--muted">Desafio Final </span>
+                      <img class="step-lock" src="assets/icon-lock-2.svg" alt="" width="11" height="11" />
+                    </div>
+                  </div>
+
+                  <div class="unit-reward">
+                    <div class="unit-reward-icon">
+                      <img src="assets/icon-award.svg" alt="" width="18.3333" height="18.3333" />
+                    </div>
+                    <div>
+                      <div class="unit-reward-title">Do código à conquista</div>
+                      <div class="unit-reward-desc">Conclua a unidade e desbloqueie o selo “Primeiro deploy” + 50 XP.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab bar -->
+                <div class="app-tabbar">
+                  <div class="app-tabs">
+                    <div class="app-tab app-tab--active">
+                      <div class="app-tab-icon-wrap">
+                        <img src="assets/nav-inicio.svg" alt="" width="16.1333" height="16.1333" />
+                      </div>
+                      <span class="app-tab-label">Início</span>
+                    </div>
+                    <div class="app-tab">
+                      <div class="app-tab-icon-wrap">
+                        <img src="assets/nav-praticar.svg" alt="" width="16.1333" height="16.1333" />
+                      </div>
+                      <span class="app-tab-label">Praticar</span>
+                    </div>
+                    <div class="app-tab">
+                      <div class="app-tab-icon-wrap">
+                        <img src="assets/nav-playground.svg" alt="" width="16.1333" height="16.1333" />
+                      </div>
+                      <span class="app-tab-label">Playground</span>
+                    </div>
+                    <div class="app-tab">
+                      <div class="app-tab-icon-wrap">
+                        <img src="assets/nav-ranking.svg" alt="" width="16.1333" height="16.1333" />
+                      </div>
+                      <span class="app-tab-label">Ranking</span>
+                    </div>
+                    <div class="app-tab">
+                      <div class="app-tab-icon-wrap">
+                        <img src="assets/nav-perfil.svg" alt="" width="16.1333" height="16.1333" />
+                      </div>
+                      <span class="app-tab-label">Perfil</span>
+                    </div>
+                  </div>
+                  <div class="home-indicator"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-mascot">
+              <img src="assets/mascote-koda-hero.png" alt="Mascote Koda" width="282" height="267" />
+            </div>
+
+            <div class="floating-win">
+              <div class="floating-win-title">+1 passo para o futuro</div>
+              <div class="floating-win-sub">Uma conquista por vez.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Linguagens e fundamentos -->
+    <section class="languages-strip" aria-label="Trilhas de aprendizado">
+      <div class="container">
+        <div class="languages-inner">
+          <span class="languages-eyebrow">SEU PRIMEIRO PASSO EM</span>
+          <span class="language-item">Lógica</span>
+          <span class="language-item">Python</span>
+          <span class="language-item">JavaScript</span>
+          <span class="language-item">HTML &amp; CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Aprenda no seu ritmo -->
+    <section id="como-funciona" class="features-section">
+      <div class="container">
+        <p class="section-eyebrow">PEQUENOS PASSOS. GRANDES DESCOBERTAS.</p>
+        <h2 class="features-heading">
+          Você não precisa saber tudo.<br />
+          Só precisa começar.
+        </h2>
+        <p class="features-sub">
+          Um caminho para aprender, um espaço para tentar e um motivo para voltar.
+        </p>
+
+        <div class="bento-grid">
+          <!-- Card 01 -->
+          <article class="bento-card bento-card--learn">
+            <p class="bento-step">01 / APRENDA</p>
+            <h3 class="bento-title-lg">
+              O próximo passo<br />
+              está sempre claro.
+            </h3>
+            <p class="bento-desc-lg">
+              Siga sua trilha, entenda os fundamentos<br />
+              e avance uma lição por vez.
+            </p>
+
+            <div class="learn-preview-card" aria-hidden="true">
+              <div class="learn-preview-header">
+                <div class="learn-preview-title">Sua jornada dev</div>
+                <div class="learn-preview-select">
+                  <span>Lógica de Programação</span>
+                  <img src="assets/card-chevron-down.svg" alt="" width="11.7538" height="11.7538" />
+                </div>
+                <div class="learn-preview-chapter">01 / Fundamentos</div>
+              </div>
+
+              <div class="learn-preview-trail">
+                <div class="line-bg"></div>
+                <div class="line-done"></div>
+
+                <div class="learn-step-done">
+                  <div class="learn-step-box">
+                    <img src="assets/card-check.svg" alt="" width="22.5282" height="22.5282" />
+                  </div>
+                  <span class="learn-step-text">Primeiros passos</span>
+                </div>
+
+                <div class="learn-current-row">
+                  <div class="learn-current-icon-col">
+                    <div class="learn-current-icon">{ }</div>
+                  </div>
+                  <div class="learn-current-card">
+                    <div class="learn-current-meta">
+                      <span class="learn-current-tag">VOCÊ ESTÁ AQUI</span>
+                      <span class="learn-current-xp">
+                        <img src="assets/card-zap.svg" alt="" width="11.7538" height="11.7538" />
+                        <span>+30 XP</span>
+                      </span>
+                    </div>
+                    <div class="learn-current-title">Decisões com if</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="bento-card bento-card--practice">
+            <div>
+              <p class="bento-step bento-step--purple">02 / PRATIQUE</p>
+              <h3 class="bento-title-md">
+                Menos “será?”.<br />
+                Mais “consegui”.
+              </h3>
+              <p class="bento-desc-md">
+                Teste o que aprendeu<br />
+                com desafios rápidos.
+              </p>
+            </div>
+
+            <div class="practice-widget" aria-hidden="true">
+              <div class="practice-widget-tag">PYTHON · LISTAS</div>
+              <div class="practice-widget-code">
+                pontos = [10, 20, 30]<br />
+                print(pontos[1])
+              </div>
+              <div class="practice-widget-answer">20     ✓</div>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="bento-card bento-card--evolve">
+            <div>
+              <p class="bento-step">03 / EVOLUA</p>
+              <h3 class="bento-title-md">
+                Cada conquista<br />
+                conta.
+              </h3>
+              <p class="bento-desc-md">
+                Ganhe XP, desbloqueie selos<br />
+                e acompanhe sua evolução.
+              </p>
+            </div>
+
+            <div class="evolve-widget" aria-hidden="true">
+              <div class="evolve-braces">{ }</div>
+              <div class="evolve-badge-label">PRIMEIRO DEPLOY</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Playground • Da ideia ao código -->
+    <section class="playground-section">
+      <div class="container">
+        <div class="playground-grid">
+          <div>
+            <p class="playground-eyebrow">SEU BOLSO. SEU PLAYGROUND.</p>
+            <h2 class="playground-title">
+              Ideias merecem<br />
+              sair do papel.
+            </h2>
+            <p class="playground-desc">
+              Escreva, execute, descubra. Um espaço para testar o que aprendeu e ver seu código ganhar vida, direto no app.
+            </p>
+            <button type="button" class="playground-cta" data-open-install>
+              Explore o Playground no Koda  →
+            </button>
+          </div>
+
+          <div class="editor-card">
+            <div class="editor-bar">
+              <span class="editor-filename">principal.py</span>
+              <span class="editor-lang">Python 3</span>
+            </div>
+
+            <div class="editor-body">
+              <div class="editor-code-wrap">
+                <div class="editor-lines" aria-hidden="true">
+                  1<br />2<br />3<br />4<br />5<br />6<br />7
+                </div>
+                <div class="editor-code">
+                  <span class="editor-comment"># O primeiro passo é seu</span>.<br />
+                  nome = "Koder"<br />
+                  desafios = 3<br />
+                  xp_por_desafio = 20<br />
+                  <br />
+                  total = desafios * xp_por_desafio<br />
+                  print(f"Você ganhou {total} XP!")
+                </div>
+              </div>
+
+              <div class="editor-run-row">
+                <button type="button" class="btn-run" id="playgroundRunBtn">
+                  Executar  →
+                </button>
+              </div>
+
+              <div class="editor-divider"></div>
+
+              <div class="editor-output" id="playgroundOutput" aria-live="polite">
+                &gt; Você ganhou 60 XP!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Seu Koda, sua jornada -->
+    <section class="avatars-section">
+      <div class="container">
+        <div class="avatars-grid">
+          <div>
+            <p class="section-eyebrow">UMA JORNADA COM A SUA CARA</p>
+            <h2 class="avatars-title">
+              Mesmo Koda.<br />
+              Do seu jeito.
+            </h2>
+            <p class="avatars-desc">
+              Escolha cores, combine acessórios e dê personalidade ao seu avatar. Evoluir também é se reconhecer no caminho.
+            </p>
+            <p class="avatars-footnote">
+              Seu ritmo. Suas conquistas. Sua identidade.
+            </p>
+          </div>
+
+          <div class="avatars-showcase" aria-label="Variações de personalização do avatar Koda">
+            <div class="avatar-tile">
+              <img class="avatar-halo" src="assets/halo-fundo.svg" alt="" width="152.533" height="152.533" />
+              <img class="avatar-char" src="assets/koda-verde.svg" alt="Koda verde" width="121.207" height="139.33" />
+            </div>
+
+            <div class="avatar-tile">
+              <img class="avatar-halo" src="assets/halo-fundo.svg" alt="" width="152.533" height="152.533" />
+              <img class="avatar-char" src="assets/koda-azul.svg" alt="Koda azul com óculos" width="121.207" height="139.33" />
+              <img class="avatar-glasses" src="assets/koda-oculos.svg" alt="" width="71.2143" height="18.0539" />
+            </div>
+
+            <div class="avatar-tile">
+              <img class="avatar-halo" src="assets/halo-fundo.svg" alt="" width="152.533" height="152.533" />
+              <img class="avatar-char" src="assets/koda-coral.svg" alt="Koda coral" width="121.207" height="139.33" />
+            </div>
+
+            <div class="avatar-tile">
+              <img class="avatar-halo" src="assets/halo-fundo.svg" alt="" width="152.533" height="152.533" />
+              <img class="avatar-char" src="assets/koda-lilas.svg" alt="Koda lilás com óculos" width="121.207" height="139.33" />
+              <img class="avatar-glasses" src="assets/koda-oculos.svg" alt="" width="71.2143" height="18.0539" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Perguntas frequentes -->
+    <section id="perguntas" class="faq-section">
+      <div class="container">
+        <div class="faq-grid">
+          <div>
+            <p class="faq-eyebrow">ANTES DO PRIMEIRO “OLÁ”</p>
+            <h2 class="faq-heading">
+              Bom saber.<br />
+              Fácil começar.
+            </h2>
+          </div>
+
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3 class="faq-question">Preciso saber programar?</h3>
+              <p class="faq-answer">
+                Você pode começar pelos fundamentos de lógica e avançar na sua trilha, uma lição de cada vez.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-question">O que posso fazer no Koda?</h3>
+              <p class="faq-answer">
+                Aprender com lições, resolver desafios, testar ideias no Playground e acompanhar suas conquistas.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3 class="faq-question">Posso fazer anotações offline?</h3>
+              <p class="faq-answer">
+                Sim. O caderno offline permite guardar suas anotações para consultar mesmo sem conexão.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Instalar o Koda -->
+    <section id="instalar" class="cta-section">
+      <div class="container">
+        <div class="cta-grid">
+          <div class="cta-content">
+            <p class="cta-eyebrow">SEU PRÓXIMO PASSO COMEÇA AQUI</p>
+            <h2 class="cta-title">Bora evoluir, Koder?</h2>
+            <p class="cta-sub">Uma linha de código. Um passo a mais.</p>
+
+            <div class="cta-actions">
+              <button type="button" class="btn-pill btn-cta-white" data-open-install>
+                Instalar o Koda  →
+              </button>
+              <span class="cta-note">Leve sua jornada com você.</span>
+            </div>
+          </div>
+
+          <div class="cta-mascot">
+            <img src="assets/mascote-koda-cta.png" alt="Koda pronto para a próxima missão" width="310" height="293" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-group">
+          <img class="footer-logo" src="assets/logo-koda-white.svg" alt="Koda" width="99.7795" height="34.8625" />
+          <p class="footer-tagline">Um passo a mais. Todos os dias.</p>
+        </div>
+        <p class="footer-copy">© 2026 Koda Inc.</p>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-bottom">Feito para quem quer começar. E continuar.</p>
+    </div>
+  </footer>
+
+  <!-- Modal de Download e Instalação do APK -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar janela">×</button>
+      <span class="modal-badge">ANDROID · APK OFICIAL</span>
+      <h2 class="modal-title" id="installModalTitle">Instalar o Koda no Android</h2>
+      <p class="modal-desc">
+        Baixe o pacote de instalação do aplicativo (v1.0.0) e siga os passos abaixo no seu celular:
+      </p>
+
+      <div class="modal-steps">
+        <div class="modal-step">
+          <span class="modal-step-num">1</span>
+          <span>Toque em <strong>Baixar APK</strong> abaixo para salvar o arquivo <code>koda.apk</code> no dispositivo.</span>
+        </div>
+        <div class="modal-step">
+          <span class="modal-step-num">2</span>
+          <span>Abra o arquivo baixado e, se o Android solicitar, habilite <strong>Permitir desta fonte</strong> nas configurações.</span>
+        </div>
+        <div class="modal-step">
+          <span class="modal-step-num">3</span>
+          <span>Conclua a instalação, abra o <strong>Koda</strong> e comece sua jornada.</span>
+        </div>
+      </div>
+
+      <a
+        href="koda.apk"
+        download="koda-v1.0.0.apk"
+        class="btn-pill modal-download-btn"
+        id="apkDownloadBtn"
+      >
+        Baixar APK (Android)  ↓
+      </a>
+
+      <p class="modal-status" id="apkStatusText">
+        Compatível com Android • Pacote <strong>app.koda.learn</strong>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Altere esta URL caso hospede o .apk em outro caminho ou CDN (ex.: GitHub Releases / EAS)
+      var APK_DOWNLOAD_URL = 'koda.apk';
+
+      var modal = document.getElementById('installModal');
+      var closeBtn = document.getElementById('closeModalBtn');
+      var apkBtn = document.getElementById('apkDownloadBtn');
+      var apkStatus = document.getElementById('apkStatusText');
+      var openTriggers = document.querySelectorAll('[data-open-install]');
+
+      apkBtn.setAttribute('href', APK_DOWNLOAD_URL);
+
+      function openModal() {
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      openTriggers.forEach(function (el) {
+        el.addEventListener('click', openModal);
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      apkBtn.addEventListener('click', function () {
+        apkStatus.innerHTML = 'Download iniciado! Abra o arquivo <strong>koda-v1.0.0.apk</strong> nas notificações para instalar.';
+      });
+
+      // Demonstração interativa do Playground
+      var runBtn = document.getElementById('playgroundRunBtn');
+      var outputEl = document.getElementById('playgroundOutput');
+      var runs = 0;
+
+      runBtn.addEventListener('click', function () {
+        runs += 1;
+        outputEl.style.opacity = '0.35';
+        outputEl.textContent = '> Executando principal.py...';
+        setTimeout(function () {
+          outputEl.style.opacity = '1';
+          outputEl.textContent = runs > 1
+            ? '> Você ganhou 60 XP! (execução #' + runs + ')'
+            : '> Você ganhou 60 XP!';
+        }, 220);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Em Manutenção — Koda</title>
+  <meta name="description" content="O app e site do Koda estão temporariamente em manutenção técnica. Voltamos em breve!" />
+  <meta name="theme-color" content="#07865e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Nunito:wght@700;800;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fcfcf8;
+      --bg-sage: #f0f3ec;
+      --bg-stage: #e2efe4;
+      --bg-badge-soft: #e7f2e9;
+      --green-primary: #07865e;
+      --green-dark: #066448;
+      --green-deep: #123a2e;
+      --green-ink: #163d32;
+      --text-muted: #61746b;
+      --amber-accent: #d97706;
+      --amber-soft: #fef3c7;
+      --divider-light: #dee7dd;
+      --divider-dark: #416052;
+      --mint-highlight: #a7e5bd;
+      --mint-text: #d4f8e7;
+      --dark-body: #bed1c5;
+      --font-display: 'Nunito', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-cream);
+      color: var(--green-ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    img {
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========================
+       1. HEADER (Compacto)
+    ======================== */
+    .site-header {
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--divider-light);
+      flex-shrink: 0;
+      height: clamp(52px, 7vh, 64px);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand img {
+      height: clamp(26px, 3.6vh, 32px);
+      width: auto;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: var(--amber-soft);
+      border: 1px solid #fde68a;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(11px, 1.4vh, 12.5px);
+      color: #92400e;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .status-dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--amber-accent);
+      box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.6);
+      animation: pulseDot 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0% {
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.6);
+      }
+      70% {
+        box-shadow: 0 0 0 7px rgba(217, 119, 6, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+      }
+    }
+
+    /* ========================
+       2. MAIN VIEWPORT (Zero Scroll)
+    ======================== */
+    .main-viewport {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 2vh, 24px) 0;
+    }
+
+    .maintenance-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(20px, 3.5vw, 48px);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .maintenance-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .maintenance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: clamp(24px, 3.2vh, 28px);
+      padding: 0 12px;
+      border-radius: 14px;
+      background-color: var(--bg-badge-soft);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(10px, 1.2vh, 11px);
+      letter-spacing: 1px;
+      color: var(--green-primary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .maintenance-title {
+      margin-top: clamp(10px, 1.6vh, 18px);
+      margin-left: -2px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(24px, 3.3vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -1.8px;
+      color: var(--green-ink);
+      word-break: break-word;
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+
+    .maintenance-title .accent {
+      color: var(--green-primary);
+      display: block;
+    }
+
+    .maintenance-desc {
+      margin-top: clamp(8px, 1.4vh, 14px);
+      max-width: 540px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(13px, 1.2vw, 16px);
+      line-height: 1.45;
+      color: var(--text-muted);
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* Terminal de manutenção compacto */
+    .editor-card {
+      margin-top: clamp(10px, 1.8vh, 18px);
+      width: 100%;
+      max-width: 520px;
+      background-color: #1a302a;
+      border: 1px solid var(--divider-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(18, 58, 46, 0.1);
+      min-width: 0;
+    }
+
+    .editor-bar {
+      height: clamp(30px, 4vh, 36px);
+      background-color: #244638;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 1.2vh, 11.5px);
+    }
+
+    .editor-filename {
+      color: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .editor-lang {
+      color: #b8d4c3;
+    }
+
+    .editor-body {
+      padding: clamp(8px, 1.3vh, 12px) 14px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .editor-code-wrap {
+      display: flex;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: clamp(10.5px, 1.2vh, 12px);
+      line-height: 1.6;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .editor-lines {
+      width: 16px;
+      color: #88a69a;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .editor-code {
+      color: var(--mint-text);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .editor-comment {
+      color: #88a69a;
+    }
+
+    .editor-kw {
+      color: #c4b5fd;
+    }
+
+    .editor-fn {
+      color: #bce8a2;
+    }
+
+    .editor-str {
+      color: #fed7aa;
+    }
+
+    .editor-divider {
+      margin-top: clamp(6px, 1vh, 9px);
+      height: 1px;
+      background-color: var(--divider-dark);
+    }
+
+    .editor-output {
+      margin-top: clamp(6px, 1vh, 8px);
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 1.2vh, 11px);
+      line-height: 1.4;
+      color: var(--mint-highlight);
+      word-break: break-word;
+    }
+
+    /* Ações */
+    .maintenance-actions {
+      margin-top: clamp(12px, 2vh, 20px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      border-radius: 999px;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+      user-select: none;
+      cursor: pointer;
+      border: 0;
+      height: clamp(40px, 5.5vh, 48px);
+      padding: 0 clamp(20px, 2.5vw, 28px);
+      background-color: var(--green-primary);
+      color: #ffffff;
+      font-size: clamp(13px, 1.5vh, 15px);
+      box-shadow: 0 6px 18px rgba(7, 134, 94, 0.18);
+    }
+
+    .btn-pill:hover {
+      background-color: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill:active {
+      transform: translateY(0);
+    }
+
+    .maintenance-note {
+      font-family: var(--font-body);
+      font-size: clamp(12px, 1.3vh, 13px);
+      color: var(--text-muted);
+    }
+
+    /* ========================
+       STAGE VISUAL DO MASCOTE
+    ======================== */
+    .maintenance-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .stage-card {
+      position: relative;
+      width: 100%;
+      max-width: clamp(220px, 28vw, 380px);
+      aspect-ratio: 1 / 1;
+      max-height: 52vh;
+      background-color: var(--bg-stage);
+      border-radius: clamp(24px, 3.5vw, 36px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-orbit {
+      position: absolute;
+      width: 86%;
+      height: 86%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .stage-orbit img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-badge-bg {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(32px, 4.5vw, 48px);
+      line-height: 1;
+      letter-spacing: -1px;
+      color: rgba(7, 134, 94, 0.15);
+      user-select: none;
+    }
+
+    .stage-mascot {
+      position: relative;
+      z-index: 2;
+      width: 66%;
+      height: 66%;
+      animation: floatMascot 3.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatMascot {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-6px);
+      }
+    }
+
+    .stage-mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: clamp(10px, 1.8vh, 16px);
+      left: clamp(10px, 1.8vw, 16px);
+      right: clamp(10px, 1.8vw, 16px);
+      background-color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(18, 61, 47, 0.12);
+      padding: clamp(8px, 1.2vh, 10px) 14px;
+      z-index: 3;
+      border: 1px solid rgba(222, 231, 221, 0.7);
+    }
+
+    .floating-card-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(11.5px, 1.4vh, 13px);
+      color: var(--green-primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .floating-card-sub {
+      margin-top: 2px;
+      font-family: var(--font-body);
+      font-size: clamp(10.5px, 1.2vh, 11.5px);
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* ========================
+       3. FOOTER (Compacto)
+    ======================== */
+    .site-footer {
+      background-color: var(--green-deep);
+      height: clamp(38px, 5.2vh, 48px);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-logo {
+      height: clamp(18px, 2.5vh, 22px);
+      width: auto;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(11px, 1.3vh, 12.5px);
+      color: var(--dark-body);
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-size: clamp(11px, 1.3vh, 12px);
+      color: var(--dark-body);
+      white-space: nowrap;
+    }
+
+    /* ========================
+       ADAPTAÇÃO MOBILE / TELAS PEQUENAS (Zero Scroll)
+    ======================== */
+    @media (max-width: 820px) {
+      .maintenance-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: clamp(10px, 1.6vh, 16px);
+      }
+
+      .maintenance-copy {
+        align-items: center;
+      }
+
+      .maintenance-title {
+        margin-left: 0;
+        font-size: clamp(22px, 3.2vh, 30px);
+        letter-spacing: -1px;
+      }
+
+      .maintenance-title .accent {
+        display: inline;
+      }
+
+      .maintenance-desc {
+        font-size: clamp(12.5px, 1.7vh, 14.5px);
+        text-align: center;
+        max-width: 480px;
+      }
+
+      .maintenance-actions {
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .stage-card {
+        max-width: clamp(110px, 17vh, 170px);
+        max-height: clamp(110px, 17vh, 170px);
+        border-radius: 22px;
+      }
+
+      .floating-card {
+        display: none;
+      }
+
+      .editor-card {
+        max-width: 440px;
+      }
+    }
+
+    /* Para telas com altura muito reduzida (ex.: landscape ou telas < 600px de altura) */
+    @media (max-height: 640px) {
+      .site-header {
+        height: 44px;
+      }
+
+      .site-footer {
+        height: 32px;
+      }
+
+      .maintenance-badge {
+        display: none;
+      }
+
+      .editor-card {
+        display: none;
+      }
+
+      .maintenance-title {
+        margin-top: 4px;
+        font-size: 22px;
+      }
+
+      .maintenance-desc {
+        margin-top: 4px;
+        font-size: 12.5px;
+      }
+
+      .stage-card {
+        max-width: 100px;
+        max-height: 100px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .footer-tagline {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header Fixo Compacto -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-inner" aria-label="Navegação">
+        <a href="#" class="nav-brand" aria-label="Koda início">
+          <img src="assets/logo-koda.svg" alt="Koda" width="104" height="38.198" />
+        </a>
+
+        <div class="status-pill" role="status">
+          <span class="status-dot-pulse" aria-hidden="true"></span>
+          <span>Servidores em manutenção</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Main Viewport (Adapta ao espaço restante, 0 scroll) -->
+  <main class="main-viewport">
+    <div class="container">
+      <div class="maintenance-grid">
+        <!-- Coluna de Texto e Código -->
+        <div class="maintenance-copy">
+          <div class="maintenance-badge">
+            <span aria-hidden="true">🛠️</span>
+            <span>SISTEMA EM MANUTENÇÃO TÉCNICA</span>
+          </div>
+
+          <h1 class="maintenance-title">
+            Estamos ajustando as engrenagens.
+            <span class="accent">Voltamos em breve.</span>
+          </h1>
+
+          <p class="maintenance-desc">
+            O app e a plataforma Koda estão passando por otimizações nos servidores para trazer novidades na sua jornada dev. Durante esse período, os acessos estão temporariamente pausados.
+          </p>
+
+          <!-- Mini Terminal Compacto -->
+          <div class="editor-card" aria-label="Status do sistema">
+            <div class="editor-bar">
+              <span class="editor-filename">
+                <span>manutencao.py</span>
+              </span>
+              <span class="editor-lang">Python 3</span>
+            </div>
+
+            <div class="editor-body">
+              <div class="editor-code-wrap">
+                <div class="editor-lines" aria-hidden="true">
+                  1<br />2<br />3
+                </div>
+                <div class="editor-code">
+                  <span class="editor-kw">status</span> = <span class="editor-str">"manutencao_em_andamento"</span><br />
+                  <span class="editor-kw">servidores</span> = <span class="editor-fn">otimizar_infraestrutura</span>()<br />
+                  <span class="editor-fn">print</span>(<span class="editor-str">"Voltamos em breve com novidades, Koder."</span>)
+                </div>
+              </div>
+
+              <div class="editor-divider"></div>
+
+              <div class="editor-output">
+                &gt; [STATUS 503] Atualizações em andamento. Obrigado pela paciência!
+              </div>
+            </div>
+          </div>
+
+          <!-- Ações (Apenas Recarregar) -->
+          <div class="maintenance-actions">
+            <button type="button" class="btn-pill" onclick="window.location.reload();">
+              <span>Recarregar página</span>
+              <span aria-hidden="true">↺</span>
+            </button>
+            <span class="maintenance-note">Verifique novamente em alguns minutos.</span>
+          </div>
+        </div>
+
+        <!-- Coluna Visual com Mascote Adaptativo -->
+        <div class="maintenance-stage" aria-label="Mascote Koda">
+          <div class="stage-card">
+            <span class="stage-badge-bg" aria-hidden="true">KODA</span>
+
+            <div class="stage-orbit" aria-hidden="true">
+              <img src="assets/orbita-jornada.svg" alt="" width="380" height="380" />
+            </div>
+
+            <div class="stage-mascot">
+              <img src="assets/mascote-koda-hero.png" alt="Mascote Koda preparando atualizações" width="290" height="274" />
+            </div>
+
+            <div class="floating-card">
+              <div class="floating-card-title">
+                <span aria-hidden="true">⚡</span>
+                <span>Preparando melhorias</span>
+              </div>
+              <div class="floating-card-sub">
+                Nossa equipe está otimizando a sua jornada.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. Footer Fixo Compacto -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <img class="footer-logo" src="assets/logo-koda-white.svg" alt="Koda" width="99.78" height="34.862" />
+          <span class="footer-tagline">Um passo a mais. Todos os dias.</span>
+        </div>
+        <span class="footer-copy">© 2026 Koda Inc.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
