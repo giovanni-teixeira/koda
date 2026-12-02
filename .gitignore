@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Native & builds
+*.orig.*
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+*.keystore
+*.jks
+
+# Metro
+.metro-health-check*
+
+# Debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# OS & certificates
+.DS_Store
+*.pem
+
+# Local env & Firebase service config (see .env.example & google-services.example.json)
+.env
+.env*.local
+google-services.json
+GoogleService-Info.plist
+
+# TypeScript
+*.tsbuildinfo
+
+# Academic papers & binary presentation artifacts (kept local)
+docs/*.docx
+docs/*.pdf
+docs/*.pptx
+docs/build_coditec_docx.py
+docs/count_pages.ps1
+docs/generate_final_coditec_article.py
+docs/generate_software_documentation.py
+
+# Temporary & unused reference scratch files
+tmp/
+escape-to-dublin/
+*.zip
+assets/duo/
+assets/sounds/*.ogg
+assets/images/figma/crop_*.png
+assets/images/figma/curve_in_*.png
+assets/images/figma/figma_*.png
+
